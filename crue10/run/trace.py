@@ -48,7 +48,9 @@ class Trace:
         self.date, self.id, self.gravite, self.localisation_methode, self.localisation_fichier, \
             self.localisation_ligne, self.nom_emh = cells[:7]
         self.parametres = cells[7:]
-        self.gravite_int = CCM.enum['Ten_Severite'][self.gravite]
+        #self.gravite_int = CCM.enum['Ten_Severite'][self.gravite]
+        self.gravite_int = int(CCM.enum['Ten_Severite'][self.gravite]) # les calculs en // de pymodast passent par pickle pour sérialiser les objets, 
+                                                                       # et pickle ne sait pas sérialiser les objets enum ==> etude d'impact sur les autres outils.
 
     def is_erreur(self):
         """

@@ -40,6 +40,9 @@ class OrdCalcPseudoPerm:
         self.init = calc_init
         self.cliche_fin = cliche_fin
 
+    def __repr__(self):
+        return "OrdCalcPseudoPerm %s" % self.id
+
 
 class OrdCalcTrans:
     """
@@ -98,6 +101,9 @@ class OrdCalcTrans:
             for (nb_pdt, pdt_float) in self.pdt_res:
                 res.append((nb_pdt, duration_seconds_to_iso8601(pdt_float)))
             return res
+
+    def __repr__(self):
+        return "OrdCalcTrans %s" % self.id
 
 
 @factory_define('Scenario')                     # Cette classe pourra être appelée par factory_make('Scenario')
@@ -630,7 +636,11 @@ class Scenario(EnsembleFichiersXML):
 
         :param run_id: nom du run à supprimer
         """
-        run_path = os.path.join(self.get_run(run_id).run_mo_path, '..')
+        #run_path = os.path.join(self.get_run(run_id).run_mo_path, '..')
+        # pour éviter de lire la trace en supprimant les runs incomplets ou absents
+        if run_id not in self.runs:
+            raise ExceptionCrue10("Le Run %s n'existe pas !\n Les noms possibles sont : %s" % (run_id, list(self.runs.keys())))
+        run_path = os.path.join(self.runs[run_id].run_mo_path, '..')
         logger.debug("Suppression du Run #%s (%s)" % (run_id, run_path))
         del self.runs[run_id]
         if os.path.exists(run_path):
